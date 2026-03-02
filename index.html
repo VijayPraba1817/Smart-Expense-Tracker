@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart Expense Tracker Pro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top-bar">
+  <h1>Smart Expense Tracker</h1>
+  <div>
+    <select id="monthFilter"></select>
+    <button id="themeToggle">🌙</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="summary">
+    <div class="card income">
+      <h3>Income</h3>
+      <p id="totalIncome">₹0</p>
+    </div>
+    <div class="card expense">
+      <h3>Expense</h3>
+      <p id="totalExpense">₹0</p>
+    </div>
+    <div class="card balance">
+      <h3>Balance</h3>
+      <p id="balance">₹0</p>
+    </div>
+  </div>
+
+  <div class="form-section glass">
+    <input type="text" id="description" placeholder="Description">
+    <input type="number" id="amount" placeholder="Amount">
+    <input type="date" id="date">
+    <select id="type">
+      <option value="income">Income</option>
+      <option value="expense">Expense</option>
+    </select>
+    <select id="category">
+      <option>Food</option>
+      <option>Travel</option>
+      <option>Shopping</option>
+      <option>Bills</option>
+      <option>Others</option>
+    </select>
+    <button onclick="addTransaction()">Add</button>
+  </div>
+
+  <div class="glass">
+    <ul id="transactionList"></ul>
+  </div>
+
+  <div class="charts glass">
+    <canvas id="pieChart"></canvas>
+    <canvas id="barChart"></canvas>
+  </div>
+
+  <div class="actions">
+    <button onclick="exportCSV()">Export CSV</button>
+    <button onclick="downloadPDF()">Download PDF</button>
+  </div>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="script.js"></script>
+</body>
+</html>
